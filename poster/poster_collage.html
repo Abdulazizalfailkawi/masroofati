@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wrangler JL Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#ff7a1a;--cream:#f5ecd8;--ink:#0d0d10}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;display:flex;flex-direction:column;align-items:center;padding:20px;gap:16px}
+#poster{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--ink);font-family:'Oswald',Impact,sans-serif}
+.abs{position:absolute}
+#sky{left:0;top:0;width:100%;height:78%;background:linear-gradient(180deg,#3f86c8 0%,#7fb5df 38%,#f3c58f 70%,#ffb067 100%)}
+#sun{left:62%;top:34%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.75),rgba(255,214,150,0) 65%)}
+#dunes{left:0;top:40%;width:100%;height:46%}
+#ground{left:0;top:62%;width:100%;height:38%;background:linear-gradient(180deg,#c78a52 0%,#7a5a40 35%,#2a2420 65%,var(--ink) 92%)}
+#fade{left:0;top:66%;width:100%;height:34%;background:linear-gradient(180deg,rgba(13,13,16,0) 0%,rgba(13,13,16,.85) 55%,var(--ink) 100%)}
+.frame{top:0;overflow:hidden;border:9px solid #fff;transform:skewX(-8deg);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.frame img{position:absolute;width:150%;left:-25%;height:100%;object-fit:cover;object-position:50% 70%;transform:skewX(8deg)}
+#f1{left:150px;top:250px;width:250px;height:390px}
+#f2{left:405px;top:130px;width:290px;height:520px}
+#f3{left:710px;top:210px;width:230px;height:430px}
+#name{left:0;width:100%;top:575px;text-align:center;font-family:Anton,Impact,sans-serif;font-size:255px;line-height:1;color:var(--cream);font-style:italic;transform:skewX(-8deg);letter-spacing:-4px;text-shadow:0 14px 30px rgba(0,0,0,.35)}
+#car{left:130px;top:650px;width:820px}
+#shadow{left:200px;top:1060px;width:740px;height:70px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.7),rgba(0,0,0,0) 70%)}
+#head{left:0;width:100%;top:1125px;text-align:center;color:#fff;font-weight:700;font-style:italic;font-size:52px;letter-spacing:1px;display:flex;justify-content:center;align-items:center;gap:26px}
+#head i{display:block;width:90px;height:2px;background:#fff;opacity:.8}
+#head b{color:var(--accent)}
+#desc{left:150px;width:780px;top:1182px;text-align:center;color:#c9c9cf;font-size:13px;line-height:1.5;font-weight:500}
+#model{left:0;width:100%;top:1236px;text-align:center;color:#fff;font-family:Anton,Impact,sans-serif;font-size:80px;line-height:1;letter-spacing:6px}
+#line{left:620px;top:1278px;width:300px;height:2px;background:#fff}
+#sub{left:0;width:100%;top:1324px;text-align:center;color:#aaa;font-size:14px;letter-spacing:6px}
+button{padding:10px 24px;font-size:16px;cursor:pointer}
+</style></head><body>
+<div id="poster">
+  <div id="sky" class="abs"></div><div id="sun" class="abs"></div>
+  <svg id="dunes" class="abs" viewBox="0 0 1080 620" preserveAspectRatio="none">
+    <path d="M0 300 L120 200 L220 260 L360 140 L470 250 L600 170 L760 270 L900 190 L1080 280 L1080 620 L0 620Z" fill="#b57a58" opacity=".55"/>
+    <path d="M0 400 Q250 300 520 380 T1080 340 L1080 620 L0 620Z" fill="#d9a46b"/>
+  </svg>
+  <div id="ground" class="abs"></div>
+  <div id="f1" class="frame abs"><img src="assets/sunset_rear.jpg"></div>
+  <div id="f2" class="frame abs"><img src="assets/sand_front.jpg"></div>
+  <div id="f3" class="frame abs"><img src="assets/palms_rear.jpg"></div>
+  <div id="name" class="abs">WRANGLER</div>
+  <div id="fade" class="abs"></div>
+  <div id="shadow" class="abs"></div>
+  <img id="car" class="abs" src="assets/car_cutout.png" onerror="this.onerror=null;this.src='assets/car_temp.png'">
+  <div id="head" class="abs"><i></i><span>THE ULTIMATE <b>OFF-ROADER</b></span><i></i></div>
+  <div id="desc" class="abs">Built for adventure and engineered to conquer any terrain, the Jeep Wrangler JL blends rugged capability with iconic open-air freedom. With its legendary 4x4 system, removable top and unmistakable seven-slot grille, it embodies the true spirit of exploration.</div>
+  <div id="model" class="abs">JL</div><div id="line" class="abs"></div>
+  <div id="sub" class="abs">2021 · 2-DOOR</div>
+</div>
+<button onclick="exp()">Export PNG</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>function exp(){html2canvas(document.getElementById('poster'),{scale:2,useCORS:true}).then(c=>{const a=document.createElement('a');a.download='wrangler-poster.png';a.href=c.toDataURL();a.click()})}</script>
+</body></html>
